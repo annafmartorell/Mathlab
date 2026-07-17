@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemàtiques 4t ESO Interactives</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+        .mrmath-shadow { box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">Matemàtiques 4t ESO</h1>
+            <ul class="flex space-x-6 font-medium">
+                <li><a href="#home" class="hover:text-indigo-500">Inici</a></li>
+                <li><a href="#qui-som" class="hover:text-indigo-500">Qui som</a></li>
+                <li><a href="#teoria" class="hover:text-indigo-500">Teoria</a></li>
+                <li><a href="#activitats" class="hover:text-indigo-500">Activitats</a></li>
+                <li><a href="#quiz" class="hover:text-indigo-500">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-gradient text-white py-16 text-center">
+        <h2 class="text-5xl font-extrabold mb-4">Domina les Matemàtiques</h2>
+        <p class="text-xl max-w-2xl mx-auto mb-6">Aquest espai està dissenyat per aprendre, practicar i resoldre dubtes de forma interactiva.</p>
+    </header>
+
+    <main class="container mx-auto py-10 px-6">
+        
+        <section id="qui-som" class="mb-16 bg-indigo-50 p-10 rounded-2xl border border-indigo-100">
+            <h3 class="text-3xl font-bold mb-6 text-indigo-800">Qui som?</h3>
+            <p>Aquesta pàgina ha estat creada per <strong>Toni Rentero</strong> per facilitar l'aprenentatge de les matemàtiques.</p>
+        </section>
+
+        <section id="teoria" class="mb-16">
+            <h3 class="text-3xl font-bold mb-8 text-gray-800 text-center">Temari de Matemàtiques 4t ESO</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="https://www.youtube.com/watch?v=fzWCqlM_Hx0" target="_blank" class="block group">
+                    <div class="bg-white p-6 rounded-xl shadow border-l-4 border-blue-500 hover:shadow-lg transition">
+                        <h4 class="text-xl font-bold mb-2 group-hover:text-blue-600">1. Nombres Reals</h4>
+                        <p class="text-gray-600">Racionals, irracionals, intervals, radicals i logaritmes.</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=WkMFy1Tov64&list=PLos6x6oyyqiu0jkSAEHhu8iJx6H5kazWh" target="_blank" class="block group">
+                    <div class="bg-white p-6 rounded-xl shadow border-l-4 border-green-500 hover:shadow-lg transition">
+                        <h4 class="text-xl font-bold mb-2 group-hover:text-green-600">2. Polinomis i Fraccions</h4>
+                        <p class="text-gray-600">Operacions, identitats notables i factorització.</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=7eoEA1j-FYA&list=PLos6x6oyyqiupSFrjpYX_EkGvlQ0dXczg" target="_blank" class="block group">
+                    <div class="bg-white p-6 rounded-xl shadow border-l-4 border-yellow-500 hover:shadow-lg transition">
+                        <h4 class="text-xl font-bold mb-2 group-hover:text-yellow-600">3. Equacions i Sistemes</h4>
+                        <p class="text-gray-600">Segon grau, sistemes lineals i no lineals.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="activitats" class="mb-16 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+            <h3 class="text-3xl font-bold mb-6 text-gray-800 text-center">Activitats Pràctiques</h3>
+            <div class="flex justify-center">
+                <div class="border-2 border-indigo-200 p-6 rounded-lg text-center">
+                    <h4 class="font-bold text-lg mb-2">Exercici 1: Polinomis</h4>
+                    <button onclick="obrirModal('modal-polinomis')" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Començar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 mb-16">
+            <h3 class="text-3xl font-bold mb-6 text-gray-800 text-center">Quiz de Repàs 4t ESO</h3>
+            <div id="quiz-container" class="space-y-6"></div>
+            <button onclick="calculaPuntuacio()" class="mt-6 bg-green-600 text-white px-6 py-2 rounded font-bold hover:bg-green-700">Corregir Quiz</button>
+            <div id="puntuacio-final" class="mt-4 text-xl font-bold text-indigo-700"></div>
+        </section>
+    </main>
+
+    <div id="mrmath" class="fixed bottom-6 right-6 z-50">
+        <div onclick="parlarMrMath()" class="flex items-center space-x-3 bg-indigo-600 text-white p-4 rounded-full mrmath-shadow cursor-pointer hover:scale-105 transition">
+            <span class="text-3xl">👨‍🏫</span>
+            <span class="font-bold pr-2">Hola! Sóc MrMath</span>
+        </div>
+        <div id="mrmath-text" class="hidden absolute bottom-20 right-0 bg-white p-4 rounded-lg shadow-xl w-64 border border-indigo-200 text-sm">
+            Tranquil! Si una equació et fa suar, jo porto la calculadora imaginària i moltes ganes d’ajudar 😎
+        </div>
+    </div>
+
+    <div id="modal-polinomis" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-8 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-4">Solució Polinomis</h3>
+            <div class="space-y-4 text-gray-700">
+                <p>a) Suma: <strong>4x³ + 2x² + 2x - 2</strong></p>
+                <p>b) Resta: <strong>2x³ - 6x² + 8x - 6</strong></p>
+                <p>c) Multiplicació (x2): <strong>6x³ - 4x² + 10x - 8</strong></p>
+                <p>d) P(2) = 22</p>
+            </div>
+            <button onclick="tancarModal('modal-polinomis')" class="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Tancar</button>
+        </div>
+    </div>
+
+    <script>
+        const preguntes = [
+            { q: "3^2 * 3^3", opcions: ["3^5", "9^5", "3^6", "6^3"], correcta: 0 },
+            { q: "2x + 5 = 17 (x=?)", opcions: ["5", "6", "7", "8"], correcta: 1 },
+            { q: "Factoritza x^2 - 9", opcions: ["(x-9)^2", "(x-3)(x+3)", "x(x-9)", "(x+9)(x-1)"], correcta: 1 },
+            { q: "Pendent de y = 3x + 2", opcions: ["2", "3", "-3", "1"], correcta: 1 },
+            { q: "P(x) = 2x^2 + 3x - 1, quan x=2?", opcions: ["9", "11", "13", "15"], correcta: 2 },
+            { q: "Teorema triangle rectangle?", opcions: ["Tales", "Pitàgores", "Cosinus", "Fermat"], correcta: 1 },
+            { q: "Diàmetre de radi 5cm?", opcions: ["2.5cm", "5cm", "10cm", "25cm"], correcta: 2 },
+            { q: "Mitjana de 4, 6, 8, 10, 12?", opcions: ["6", "8", "10", "12"], correcta: 1 },
+            { q: "Probabilitat nombre parell dau?", opcions: ["1/6", "1/3", "1/2", "2/3"], correcta: 2 },
+            { q: "x+y=10, x-y=2", opcions: ["5,5", "6,4", "8,2", "10,0"], correcta: 1 }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        preguntes.forEach((p, index) => {
+            container.innerHTML += `<div class="p-4 border-b">
+                <p class="font-bold">${index + 1}. ${p.q}</p>
+                ${p.opcions.map((o, i) => `<label class="block cursor-pointer"><input type="radio" name="q${index}" value="${i}"> ${o}</label>`).join('')}
+            </div>`;
+        });
+
+        function calculaPuntuacio() {
+            let encerts = 0;
+            preguntes.forEach((p, i) => {
+                const seleccionada = document.querySelector(`input[name="q${i}"]:checked`);
+                if(seleccionada && parseInt(seleccionada.value) === p.correcta) encerts++;
+            });
+            document.getElementById('puntuacio-final').innerText = `Has encertat ${encerts} de 10 preguntes!`;
+        }
+
+        function obrirModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function tancarModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function parlarMrMath() { 
+            const msg = document.getElementById('mrmath-text');
+            msg.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
